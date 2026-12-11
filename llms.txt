@@ -1,0 +1,28 @@
+# Backup Manifest Audit
+
+> Create a SHA-256 inventory of a stable directory and verify a restored copy for missing, extra or modified files.
+
+Created and owned by Shoukhin. MIT License. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, examples and limits.
+- [Project metadata](project-metadata.json): Machine-readable discovery information.
+- [License](LICENSE): MIT licensing.
+
+## Source
+- [tool.py](tool.py): Implementation.
+
+## Tests
+- [test_tool.py](test_tool.py): Unit tests.
+
+Test command: `python -m unittest -v`.
+
+## Automation and retrieval
+- Interface: cli
+- Inputs: Stable source directory, manifest and comparison directory
+- Outputs: Inventory or restore comparison counts
+- Example: `python tool.py create example-source > manifest.json; python tool.py verify example-copy manifest.json`
+- Limitations: Does not verify permissions, authenticity or malicious filesystem races; manifests contain sensitive names and hashes.
+- Topics: backup, disaster-recovery, file-integrity, python, sha256, storage, unlimitedbd-labs, open-source, automation, offline-tools
+
+The source and README are authoritative for argument and return contracts. Read before integration; no permission to run external actions is implied. Use synthetic or authorized input.

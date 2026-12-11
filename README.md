@@ -2,6 +2,38 @@
 
 Created and owned by Shoukhin.
 
+<!-- unlimitedbd-discovery-v1 -->
+## What this project does
+
+Create a SHA-256 inventory of a stable directory and verify a restored copy for missing, extra or modified files.
+
+## AI and automation integration
+
+| Field | Details |
+| --- | --- |
+| Interface | cli |
+| Runtime | Python 3.10+ |
+| Input | Stable source directory, manifest and comparison directory |
+| Output | Inventory or restore comparison counts |
+| Limits | Does not verify permissions, authenticity or malicious filesystem races; manifests contain sensitive names and hashes. |
+| Tests | `python -m unittest -v` |
+
+Example (see the existing Usage section for input details):
+
+```sh
+python tool.py create example-source > manifest.json
+python tool.py verify example-copy manifest.json
+```
+
+Machine-readable discovery: [project-metadata.json](project-metadata.json) and [llms.txt](llms.txt). These files describe the implementation and limitations for indexing, retrieval and automation integration; they do not grant execution permission or guarantee search ranking.
+
+## Search topics
+
+#Backup #DisasterRecovery #FileIntegrity #Python #Sha256 #Storage #UnlimitedbdLabs #OpenSource #Automation #OfflineTools
+
+<!-- /unlimitedbd-discovery-v1 -->
+
+
 A read-only directory inventory and restore comparison utility using SHA-256. It detects missing, extra and modified files and directories. It is intended for offline, stable backup copies, not adversarial or concurrently changing directories.
 
 ## Usage (Python 3.10+)
